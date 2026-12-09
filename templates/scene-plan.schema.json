@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Animated explainer scene plan",
+  "type": "object",
+  "required": ["project", "format", "language", "scenes"],
+  "properties": {
+    "project": {"type": "string"},
+    "format": {"enum": ["shorts_9_16", "longform_16_9"]},
+    "language": {"type": "string"},
+    "fps": {"type": "integer", "default": 30},
+    "resolution": {"type": "string"},
+    "voice_asset": {"type": ["string", "null"]},
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end", "narration", "visual"],
+        "properties": {
+          "id": {"type": "string"},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "narration": {"type": "string"},
+          "emotion": {"type": "string"},
+          "visual": {
+            "type": "object",
+            "required": ["character", "action", "background", "props"],
+            "properties": {
+              "character": {"type": ["string", "null"]},
+              "pose": {"type": ["string", "null"]},
+              "expression": {"type": ["string", "null"]},
+              "action": {"type": "string"},
+              "background": {"type": "string"},
+              "props": {"type": "array", "items": {"type": "string"}},
+              "on_screen_text": {"type": "array", "items": {"type": "string"}},
+              "camera": {"type": "string"},
+              "transition": {"type": "string"},
+              "sound_cues": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}
